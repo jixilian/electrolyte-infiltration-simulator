@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Simulation inputs/outputs (regenerate them instead of storing them)
+*.dat
+*.dat.info
+*.vtk
+*.vti
+tmp/
+output/
+
+# OS / editor clutter
+.DS_Store
+.vscode/
+.idea/
