@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+
+<!-- Palabos reads these as top-level sibling elements; do not add a root node. -->
+<load_savedstated> False </load_savedstated>
+
+<geometry>
+    <file_geom> input/porous_demo_64_64_64.dat </file_geom>
+    <size> <x> 64 </x> <y> 64 </y> <z> 64 </z> </size>
+    <per>
+        <fluid1> <x> false </x> <y> false </y> <z> false </z> </fluid1>
+        <fluid2> <x> false </x> <y> false </y> <z> false </z> </fluid2>
+    </per>
+</geometry>
+
+<init>
+    <fluid1>
+        <x1> 1 </x1> <x2> 2 </x2>
+        <y1> 1 </y1> <y2> 64 </y2>
+        <z1> 1 </z1> <z2> 64 </z2>
+    </fluid1>
+    <fluid2>
+        <x1> 3 </x1> <x2> 64 </x2>
+        <y1> 1 </y1> <y2> 64 </y2>
+        <z1> 1 </z1> <z2> 64 </z2>
+    </fluid2>
+</init>
+
+<fluids>
+    <Gc> 0.9 </Gc>
+    <omega_f1> 1 </omega_f1>
+    <omega_f2> 1 </omega_f2>
+    <force_f1> 0 </force_f1>
+    <force_f2> 0 </force_f2>
+    <G_ads_f1_s1> -0.4 </G_ads_f1_s1>
+    <G_ads_f1_s2> -0.4 </G_ads_f1_s2>
+    <G_ads_f1_s3> -0.4 </G_ads_f1_s3>
+    <G_ads_f1_s4> -0.4 </G_ads_f1_s4>
+    <rho_f1> 2 </rho_f1>
+    <rho_f2> 2 </rho_f2>
+    <pressure_bc> true </pressure_bc>
+    <rho_f1_i> 2 </rho_f1_i>
+    <rho_f2_i> 2 </rho_f2_i>
+    <rho_f2_f> 1.5 </rho_f2_f>
+    <rho_d> 0.06 </rho_d>
+    <drho_f2> 0.1 </drho_f2>
+</fluids>
+
+<output>
+    <out_folder> output/ </out_folder>
+    <save_sim> false </save_sim>
+    <convergence> 0.00001 </convergence>
+    <it_max> 3000 </it_max>
+    <it_conv> 200 </it_conv>
+    <it_info> 500 </it_info>
+    <it_gif> 1000 </it_gif>
+    <rho_vtk> false </rho_vtk>
+    <it_vtk> 3000 </it_vtk>
+    <print_geom> false </print_geom>
+    <print_stl> false </print_stl>
+</output>

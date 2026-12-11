@@ -1,0 +1,102 @@
+#
+# DATASETS for Porous Media simulations
+#
+
+1) Prodanovic, M., Esteva, M., Ketcham, R., Chang, B., Turhan, C., Gentle, J., Khan, S., & Belcher, V. (2025).
+   Digital Porous Media Portal (DPMP) for Publication, Analysis, and Simulation of Porous Media Images.
+   Digital Porous Media Portal. https://doi.org/10.17612/FGMN-D889
+
+
+2) Digital Porous Media Tutorials
+
+  - A series of tutorial Jupyter notebooks (https://github.com/digital-porous-media/dpm_teach) focused on digital porous media modeling and analysis.
+
+  - The dataset, called 'Companion Data For Digital Porous Media Tutorials', primarily consists of 2D and 3D images of porous materials,
+    including sandstones, carbonates, and synthetic samples, which were sourced from both published datasets on the Digital Porous Media Portal
+    and additional external sources. Images have been normalized or rescaled for consistent intensity ranges.
+    Certain images have been cropped or resized to reduce computational demand.
+    All images have been converted to .tif file format to ensure compatibility with the tutorial workflows.
+    This dataset may be updated as the tutorials expand over time.
+    See https://digitalporousmedia.org/published-datasets/drp.project.published.DRP-1112v5
+
+  - Cite this Dataset:
+    Chang, B., Turhan, C., Prodanovic, M. (2026, August 11). Companion Data for Digital Porous Media Tutorials [Dataset].
+    Digital Porous Media Portal. https://www.doi.org/10.17612/2k9b-1h71
+
+
+3) 3D Collection of Binary Images
+
+  - This project presents several 3D binary geometries (artificially created) that represent a wide variety of systems.
+    We represent the pore-space with zeros and the solid voxels with ones. We have included sphere packing
+    (eroded and dilated to create pore structure similar in shape but a variation of porosity), single fractures,
+    packings with overlapping spheres, shale reconstructions and fractures with permeable walls, among others.
+    Most of the samples are presented as a cube of side length 256 voxels, some include an additional one with 480 voxels.
+    These are dimensionless and can be scaled to any physical length of interest.
+    Each image was checked for connectivity in z-direction (third axis) and the isolated components were removed.
+    Each dataset includes a binary file (in hdf5 format), a 3D picture showing the voxelized geometry,
+    and a plot showing cross-sectional planes of the domain.
+    These images were plotted using Vedo and PyVista, respectively.
+
+  - To load the geometry in python: 
+
+    ```
+    from hdf5storage import loadmat
+    bin = loadmat('374_01_00_256.mat')['bin']
+    ```
+
+  - To load the geometry in matlab: 
+
+    ```
+    load('374_01_00_256.mat')
+    ```
+
+  - Cite this Dataset:
+    E. Santos, J., Yin, Y., Prodanovic, M., Gigliotti, A., Lubbers, N., Khan, H. (2021, July 6). 3D Collection of Binary Images [Dataset].
+    Digital Porous Media Portal. https://www.doi.org/https://doi.org/10.17612/nxgk-k611
+
+
+4) 3D Dataset of Simulations
+
+ - Context: 
+   Physical processes in porous materials are of research interest due to their inherent geometric complexity.
+   The equations that describe these processes are well-understood; however, approximating them numerically
+   often requires extensive computational resources.
+   Here we present transport simulation results and geometric features carried-out on samples hosted on the Digital Rocks Portal.
+   We hope that the scale and diversity of this dataset can offer unparalleled opportunities to researchers who are benchmarking simulators,
+   training machine learning models, and developing correlations to acquire new insights into physical processes in porous media.
+
+ - Sample names follow the convention: DigitalRocksPortalProjectNumber_SampleNumber_Size Version 1.0
+
+   This version includes 2563 and 4803 volumes that were sampled from binary images hosted on the DRP.
+   Slip flow (at 5 confinement pressures), single-phase LBM, and electrical simulations were performed on each sample.
+   We also include ten features and four Minkowski functionals to characterize the geometry of the void space.
+
+ - Load data in Python:
+
+   ```
+   from hdf5storage import loadmat
+   from pandas import read_csv
+
+   # Load binary, simulation results, and features (.mat) as 3D Numpy array mat_data = loadmat('<FILENAME>.mat')['<KEY>']
+   # Load Minkowski Functionals (.csv) as Pandas dataframe 
+   mf = read_csv('<FILENAME>.csv', delimiter=’ ’)
+   ```
+
+ - Load data in Matlab:
+
+   ```
+   % Load binary, simulation results, and features (.mat)
+   load('<FILENAME>.mat')
+
+   % Load Minkowski Functionals (.csv) as table (access variables with mf.<KEY>)
+   mf = readtable ('minkowski.csv')
+   ```
+
+ - Filenames and Keys: 
+   Please see the Readme file on our repo for a table of filenames, keys, and data descriptions:
+   https://github.com/je-santos/Large-simulation-dataset
+   For comments/inquiries/suggestions use the issues tab of our repo: https://github.com/je-santos/Large-simulation-dataset
+
+  - Cite This Dataset:
+    E. Santos, J., Chang, B., Kang, Q., Viswanathan, H., Lubbers, N., Gigliotti, A., Prodanovic, M. (2021, July 1).
+    3D Dataset of Simulations [Dataset]. Digital Porous Media Portal. https://www.doi.org/10.17612/93pd-y471
