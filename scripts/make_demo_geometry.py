@@ -2,13 +2,15 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-import sys
+import sys, os
 
 import numpy as np
 from scipy.ndimage import gaussian_filter
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+#PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = "/home/jxlian/opt/MultiphasePorousMediaPalabos_python"
+print(f"PROJECT_ROOT: {PROJECT_ROOT}")
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from python.porousmedia.preprocessing import (
@@ -19,7 +21,8 @@ from python.porousmedia.preprocessing import (
 
 
 EXAMPLE_DIR = Path(__file__).resolve().parent
-
+CURRENT_DIR = os.getcwd()
+print(f"CURRENT_DIR: {CURRENT_DIR}")
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -74,7 +77,9 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     output = args.output or (
-        EXAMPLE_DIR / "input" / f"porous_demo_{args.size}_{args.size}_{args.size}.dat"
+        #EXAMPLE_DIR / "input" / f"porous_demo_{args.size}_{args.size}_{args.size}.dat"
+        f"{CURRENT_DIR}/input/porous_demo_{args.size}_{args.size}_{args.size}.dat"
+
     )
     write_palabos_dat(output, palabos_geometry)
     print(f"Seed: {args.seed}")

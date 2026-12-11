@@ -1,0 +1,8 @@
+
+
+# Requirements for 3_palabos2yade.py (Python >= 3.10)
+# Install:  python3 -m pip install -r requirements_palabos2yade.txt
+numpy>=1.21        # arrays, .dat parsing, CSV output
+scipy>=1.7         # distance transform and local maxima (scipy.ndimage)
+plotly>=5.0        # interactive 3-D HTML figure (--backend plotly, default)
+matplotlib>=3.5    # alternative window with slice slider (--backend matplotlib)
